@@ -1,15 +1,15 @@
-# 哪些是 MIT，哪些不是
+# 每个文件的许可和来历
 
-[LICENSE](LICENSE) 里的 MIT 许可只管代码。这个仓库里还有模型和声音，各按下面的来。
+代码、角色模型和配乐都按 [LICENSE](LICENSE) 里的 MIT 提供，音效是 CC0 1.0。
 
-> The MIT License in LICENSE covers the code only. The character models and the music listed below are **not** MIT licensed. All rights reserved.
+> The code, the character models and the music are all provided under the MIT License in LICENSE. The sound effects are CC0 1.0.
 
-## MIT 管的
+## 代码：MIT
 
-- `source/` 里的全部代码。构建时会自动复制一份模型和声音到 `source/public/` 和 `source/dist/`，那些文件不算，仍按下面的来。
+- `source/` 里的全部代码。
 - 根目录的 `index.html` 和 `assets/` 里的 `.js` 文件，它们是 `source/` 构建出来的。里面打包了 Three.js，那部分是 three.js authors 的 MIT，全文见 [licenses/LICENSE-three.txt](licenses/LICENSE-three.txt)。
 
-## 不在 MIT 范围内，版权保留
+## 角色模型和配乐：MIT
 
 | 文件 | 是什么 | 来历 |
 | --- | --- | --- |
@@ -17,11 +17,7 @@
 | `assets/xiaoke.glb` | 角色「小克」的模型、贴图和动作 | 同上 |
 | `assets/audio/glass-bay.mp3` | 配乐 *Glass Bay* | Google Flow Music 生成 |
 
-© 2026 Evan（[@evanpunk2077](https://x.com/evanpunk2077)）。
-
-- 可以：下载这个仓库，在自己电脑上运行和学习，在 GitHub 上 fork。
-- 不可以：把这三个文件或这两个角色形象用到别的作品里、单独转发，或者拿去商用。想用请先联系作者。
-- 用这份代码做自己的东西时，请换成你自己的模型和音乐。
+© 2026 Evan（[@evanpunk2077](https://x.com/evanpunk2077)）。可以用到自己的作品里、改了再发、拿去商用，留着版权声明就行。
 
 ## 音效：CC0 1.0
 

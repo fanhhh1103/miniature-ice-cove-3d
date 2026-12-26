@@ -4,7 +4,7 @@
 
 **在线试玩：https://fanhhh1103.github.io/miniature-ice-cove-3d/**
 
-> A tiny frozen river you can skate on in the browser. Three.js + WebGL 2. The code is MIT. The two character models and the music are not: see [NOTICE.md](NOTICE.md).
+> A tiny frozen river you can skate on in the browser. Three.js + WebGL 2. The code, the two character models and the music are all MIT. The sound effects are CC0. See [NOTICE.md](NOTICE.md) for details.
 
 ## 怎么玩
 
@@ -71,8 +71,8 @@ diff -r dist/assets ../assets && diff dist/index.html ../index.html && echo 一�
 
 ## 许可
 
-代码是 [MIT](LICENSE)，随便用，留着版权声明就行。
+代码、两个角色模型和配乐都是 [MIT](LICENSE)，可以随便用、改了再发、拿去商用，留着版权声明就行。音效是 CC0 1.0，连署名都不用。
 
-**角色模型和配乐不在 MIT 范围内，版权保留。** 具体是哪几个文件、能怎么用，见 [NOTICE.md](NOTICE.md)。
+每个文件的来历和许可见 [NOTICE.md](NOTICE.md)。
 
 © 2026 Evan（[@evanpunk2077](https://x.com/evanpunk2077)）
