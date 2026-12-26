@@ -1,0 +1,23 @@
+{
+  "name": "miniature-ice-cove-3d",
+  "private": true,
+  "version": "0.2.0",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": "^20.19.0 || >=22.12.0"
+  },
+  "scripts": {
+    "predev": "node scripts/copy-assets.mjs",
+    "dev": "vite --host 127.0.0.1 --port 5113 --strictPort",
+    "prebuild": "node scripts/copy-assets.mjs",
+    "build": "vite build",
+    "preview": "vite preview --host 127.0.0.1 --port 4113 --strictPort"
+  },
+  "dependencies": {
+    "three": "^0.188.0"
+  },
+  "devDependencies": {
+    "vite": "^7.3.8"
+  }
+}

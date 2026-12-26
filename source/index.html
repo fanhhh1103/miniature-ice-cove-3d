@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>微缩冰湾 · 四层光学真冰</title>
+<link rel="icon" href="data:,">
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:#c9c6e2;font:600 14px/1 system-ui,"PingFang SC",sans-serif;-webkit-user-select:none;user-select:none}
+#view{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+.dock{position:fixed;left:50%;bottom:max(18px,env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;gap:4px;padding:5px;border-radius:999px;background:#1c2350b8;backdrop-filter:blur(14px) saturate(1.3);box-shadow:0 8px 30px #1a1f4a40;white-space:nowrap;max-width:calc(100vw - 24px);overflow-x:auto;scrollbar-width:none}
+.dock button{all:unset;box-sizing:border-box;color:#eef0ff;padding:11px 15px;border-radius:999px;cursor:pointer;transition:background .18s,color .18s}
+.dock button:hover{background:#ffffff1f}.dock button:focus-visible{outline:2px solid #ffd2c4;outline-offset:-2px}
+.dock button[aria-pressed=true]{background:#fff;color:#27305c}
+.dock span{align-self:center;color:#b9bfe8;padding:0 4px 0 12px}
+#layers{display:flex;gap:2px}#layers button{min-width:38px;text-align:center;padding:11px 0;font-variant-numeric:tabular-nums}
+#lname{position:fixed;left:50%;bottom:78px;transform:translateX(-50%);color:#27305c;background:#ffffffd9;padding:9px 15px;border-radius:999px;white-space:nowrap;transition:opacity .3s}
+#show{all:unset;position:fixed;right:14px;bottom:14px;width:44px;height:44px;border-radius:50%;opacity:0;cursor:pointer}
+.clean .dock,.clean #lname{display:none}.clean #show:focus-visible{opacity:1;background:#1c2350b8}
+#lname:empty{display:none}
+@media(max-width:720px){.dock{left:12px;right:12px;transform:none;justify-content:flex-start}.dock button{padding:13px 13px}}
+</style>
+</head>
+<body>
+<style>
+#trial{--sky:#5b6fc4;--mist:#f3d3df;--ink:#27305c;--accent:#4a5bd0;position:fixed;inset:0;z-index:2147483647;display:grid;place-items:center;overflow:auto;box-sizing:border-box;padding:18px;background:radial-gradient(ellipse at 80% 8%,#ffffff38,transparent 50%),linear-gradient(157deg,var(--sky),var(--mist));text-align:left;letter-spacing:normal;color:var(--ink);font:500 14px/1.55 system-ui,"PingFang SC",sans-serif;isolation:isolate;pointer-events:auto;cursor:default;touch-action:manipulation}
+#trial::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(#ffffff50 1px,transparent 1.5px) 50%/24px 24px;mask-image:linear-gradient(130deg,#000,transparent 55%,#000)}
+#trial [hidden],#trial[hidden]{display:none!important}
+#trial .pane{width:min(100%,440px);min-width:0;box-sizing:border-box;padding:clamp(22px,6vw,34px);border-radius:26px;background:#fbfdff;box-shadow:0 18px 55px #0d336b35,0 3px 8px #0d336b12;border:1px solid white}
+#trial .top{display:flex;align-items:center;gap:11px;color:var(--accent);font:800 12px/1.2 system-ui;letter-spacing:.12em}
+#trial svg{stroke:none;width:44px;height:48px;display:block;animation:trial-float 2s ease-in-out infinite}
+#trial strong{margin-left:auto;color:var(--ink);font:800 clamp(27px,8vw,38px)/1.2 system-ui;font-variant-numeric:tabular-nums;letter-spacing:-.04em}
+#trial .name{margin:20px 0 14px;font:800 clamp(18px,5.2vw,24px)/1.35 system-ui,"PingFang SC",sans-serif;text-wrap:balance}
+#trial .track{height:9px;background:#dfebf6;border-radius:20px;overflow:hidden}
+#trial .bar{position:relative;overflow:hidden;width:0;height:100%;border-radius:inherit;background:linear-gradient(110deg,var(--accent),#1fc5cc);transition:width .12s linear}
+#trial .bar::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 33%,#ffffff99,transparent 66%);animation:trial-shine 1.7s linear infinite}
+#trial .info{margin-top:14px;overflow-wrap:anywhere;font-size:14px;font-weight:600;font-variant-numeric:tabular-nums}
+#trial .tip{margin-top:7px;color:#47617e;font-size:13px;overflow-wrap:anywhere}
+#trial button{position:static;display:block;transform:none;height:auto;width:auto;aspect-ratio:auto;opacity:1;margin:17px 0 0;border:none;border-radius:12px;background:var(--accent);color:#fff;padding:12px 22px;font:700 15px system-ui;cursor:pointer;pointer-events:auto}
+#trial.failed svg,#trial.failed .bar::after{animation:none}
+#trial.failed .top,#trial.failed .info{color:#a33c27}
+@keyframes trial-float{50%{transform:translateY(-5px)}}
+@keyframes trial-shine{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+@media(prefers-reduced-motion:reduce){#trial svg,#trial .bar::after{animation:none}#trial .bar{transition:none}}
+</style>
+<div id="trial" role="status" aria-live="polite">
+ <div class="pane">
+  <div class="top"><svg viewBox="0 0 44 48" aria-hidden="true"><path fill="#ffbf44" d="M22 1 43 12 22 23 1 12Z"/><path fill="currentColor" d="M1 15 20.5 25.5V47L1 36Z"/><path fill="#32c6cf" d="M23.5 25.5 43 15V36L23.5 47Z"/><path fill="#fff" d="M12 6.3 32.5 17 29 19 8.5 8.3Z"/></svg><span>准备试玩</span><strong>0%</strong></div>
+  <div class="name">微缩冰湾 · 四层光学真冰</div>
+  <div class="track" role="progressbar" aria-label="加载进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="bar"></div></div>
+  <div class="info">正在检查浏览器支持…</div>
+  <div class="tip" hidden></div>
+  <button type="button" hidden>重新加载</button>
+ </div>
+</div>
+<script>
+window.Trial = (() => {
+ const root=document.getElementById('trial'), el=s=>root.querySelector(s);
+ const tip=el('.tip'), info=el('.info'), retry=el('button');
+ const controller=new AbortController(), {signal}=controller;
+ let ended=false, percent=0, idle, slow=false, stage=info.textContent;
+ const timer=setTimeout(()=>{slow=true; hint()},8000);
+ function hint(){
+  if(!slow)return;
+  tip.hidden=false;
+  tip.textContent=/下载|加载/.test(stage)?'首次下载可能较慢，请保持页面打开。':'这一步在你的设备上花了点时间，请稍候。';
+ }
+ function stop(){
+  ended=true;clearTimeout(timer);clearTimeout(idle);controller.abort();
+ }
+ function fail(reason){
+  if(ended)return;
+  stop();
+  const message=String(reason?.message||(reason?.target?.src?'资源下载失败。'+reason.target.src:'')||reason||'未知错误').slice(0,200);
+  root.classList.add('failed');
+  el('.top span').textContent='加载中断';
+  info.textContent=stage;
+  const http=message.match(/responded with (\d{3})/i);
+  if(http)tip.textContent='资源下载失败（HTTP '+http[1]+'），请稍后重试。';
+  else if(/Failed to fetch|NetworkError|Load failed|importing a module|module script/i.test(message))
+   tip.textContent='下载失败，请检查网络后重试。';
+  else tip.textContent=message;
+  tip.hidden=retry.hidden=false;
+  retry.focus({preventScroll:true});
+  retry.onclick=()=>location.reload();
+ }
+ function touch(){
+  if(ended)return;
+  clearTimeout(idle);
+  idle=setTimeout(()=>fail('连续 25 秒没有进展，请检查网络或重新加载。'),25000);
+ }
+ function step(value,label,detail=''){
+  if(ended)return;
+  touch();
+  percent=Math.max(percent,Math.min(99,Math.floor(value)));
+  stage=label; info.textContent=label+(detail?' · '+detail:'');
+  el('strong').textContent=percent+'%';
+  el('.track').setAttribute('aria-valuenow',percent);
+  el('.bar').style.width=percent+'%';
+  hint();
+ }
+ const paint=()=>new Promise(resolve=>requestAnimationFrame(()=>setTimeout(resolve,0)));
+ async function ready(){
+  if(ended)return;
+  stop();
+  el('.top span').textContent='准备就绪';
+  el('strong').textContent='100%';
+  el('.track').setAttribute('aria-valuenow',100);
+  Object.assign(el('.bar').style,{transition:'none',width:'100%'});
+  info.textContent='准备就绪，进入试玩！';tip.hidden=true;
+  await paint();root.hidden=true;
+ }
+ async function check(api){
+  if(api==='webgpu'){
+   const adapter=await navigator.gpu?.requestAdapter();
+   if(!adapter)throw Error('无法启用 WebGPU，请用支持 WebGPU 的浏览器并打开硬件加速。');
+   return adapter;
+  }else if(api==='webgl2'){
+   const gl=document.createElement('canvas').getContext('webgl2');
+   if(!gl)throw Error('当前浏览器无法启用 WebGL 2，请打开硬件加速或换用新版浏览器。');
+   gl.getExtension('WEBGL_lose_context')?.loseContext();
+  }else if(api==='2d'&&!document.createElement('canvas').getContext('2d')){
+   throw Error('当前浏览器无法启用 Canvas 2D，请使用新版浏览器。');
+  }
+ }
+ async function bytes(url,onChunk=()=>{}){
+  let response;
+  try{response=await fetch(url,{signal})}
+  catch(error){throw Error('无法下载 '+url+'，请检查网络。'+error.message)}
+  if(!response.ok)throw Error('下载失败（HTTP '+response.status+'） '+url);
+  if(!response.body){const b=await response.arrayBuffer();touch();onChunk(b.byteLength);return b}
+  const reader=response.body.getReader(),parts=[];
+  for(;;){
+   const {done,value}=await reader.read();
+   if(done)break;
+   parts.push(value);touch();onChunk(value.byteLength);
+  }
+  return new Blob(parts).arrayBuffer();
+ }
+ window.addEventListener('error',e=>{
+  if(e.target===window)fail('脚本出错，'+(e.error?.message||e.message));
+  else if(e.target.tagName==='SCRIPT')fail('脚本下载失败，请检查网络。'+e.target.src);
+ },{capture:true,signal});
+ window.addEventListener('unhandledrejection',e=>fail(e.reason),{signal});
+ window.addEventListener('offline',()=>fail('网络已断开，请联网后重试。'),{signal});
+ touch();
+ return {step,touch,paint,check,bytes,ready,fail,signal,get ended(){return ended}};
+})();
+</script>
+
+<canvas id="view" aria-label="微缩冰湾滑冰场景，方向键转向与蹬冰，空格急刹，E 坐到倒木上"></canvas>
+<div id="lname" aria-live="polite"></div>
+<div class="dock" role="toolbar" aria-label="场景控制">
+ <button id="mood">晴冬正午</button>
+ <span>冰面</span>
+ <div id="layers" role="group" aria-label="冰面层数"><button data-n="1" title="1 层：冰下水草与河床">1</button><button data-n="2" title="2 层：冻在冰里的气泡">2</button><button data-n="3" title="3 层：天空与候鸟倒影">3</button><button data-n="4" title="4 层：留得住的冰刀印" aria-pressed="true">4</button></div>
+ <button id="auto" aria-pressed="true">自动滑行</button>
+ <button id="sit">坐一会</button>
+ <button id="mute" aria-pressed="true">声音 开</button>
+ <button id="hide">隐藏</button>
+</div>
+<button id="show" aria-label="显示控制条"></button>
+<script type="module">
+try {
+  await Trial.check('webgl2'); Trial.step(3, '1/4 正在下载引擎…'); await Trial.paint()
+  const { start } = await import('./src/main.js')
+  await start({ loader: Trial }); Trial.signal.throwIfAborted(); await Trial.ready(); window.__READY__ = true
+} catch (error) { Trial.fail(error) }
+</script>
+</body>
+</html>
